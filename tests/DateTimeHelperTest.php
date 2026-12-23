@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the DateTime library.
  *
@@ -35,6 +36,7 @@ class DateTimeHelperTest extends TestCase
     protected function setUp(): void
     {
         date_default_timezone_set('UTC');
+
         $this->dateRange = $this->createMock(DateRangeInterface::class);
         $this->dateTimeHelper = new DateTimeHelper();
     }
@@ -254,7 +256,7 @@ class DateTimeHelperTest extends TestCase
     public function createDateTimeFromFormatWithException(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Could not create a \DateTime object from string "fake" from format "Y-m-d H:i:s".');
+        $this->expectExceptionMessageIsOrContains('Could not create a \DateTime object from string "fake" from format "Y-m-d H:i:s".');
 
 
         $this->dateTimeHelper->createDateTimeFromFormat(dateTimeAsString: 'fake');
@@ -280,7 +282,7 @@ class DateTimeHelperTest extends TestCase
     public function createDateTimeImmutableFromFormatWithException(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Could not create a \DateTimeImmutable object from string "fake" from format "Y-m-d H:i:s".');
+        $this->expectExceptionMessageIsOrContains('Could not create a \DateTimeImmutable object from string "fake" from format "Y-m-d H:i:s".');
 
 
         $this->dateTimeHelper->createDateTimeImmutableFromFormat(dateTimeAsString: 'fake');

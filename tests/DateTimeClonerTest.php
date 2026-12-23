@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the DateTime library.
  *
@@ -51,7 +52,7 @@ class DateTimeClonerTest extends TestCase
         ;
 
         $this->expectException(UnexpectedValueException::class);
-        $this->expectExceptionMessage('Could not create DateTime object');
+        $this->expectExceptionMessageIsOrContains('Could not create DateTime object');
 
         DateTimeCloner::cloneIntoDateTime($datetime);
     }
@@ -83,7 +84,7 @@ class DateTimeClonerTest extends TestCase
         ;
 
         $this->expectException(UnexpectedValueException::class);
-        $this->expectExceptionMessage('Could not create DateTimeImmutable object');
+        $this->expectExceptionMessageIsOrContains('Could not create DateTimeImmutable object');
 
         DateTimeCloner::cloneIntoDateTimeImmutable($datetime);
     }

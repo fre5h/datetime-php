@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the DateTime library.
  *
@@ -47,7 +48,7 @@ class DateRangeTest extends TestCase
         $till = new \DateTime('now', new \DateTimeZone('Europe/Warsaw'));
 
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('Dates have different timezones');
+        $this->expectExceptionMessageIsOrContains('Dates have different timezones');
 
         new DateRange($since, $till);
     }
