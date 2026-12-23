@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Update vendors" type="PhpLocalRunConfigurationType" factoryName="PHP Console" path="/usr/local/bin/composer" scriptParameters="update">
+    <CommandLine>
+      <PhpTestInterpreterSettings>
+        <option name="interpreterName" value="datetime-php:1.1" />
+      </PhpTestInterpreterSettings>
+    </CommandLine>
+    <method v="2" />
+  </configuration>
+</component>

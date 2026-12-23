@@ -1,26 +1,72 @@
 # Contributing
 
-First of all, **thank you** for contributing, **you are awesome**!
+Thank you for helping improve **fresh/datetime**. 🎉
 
-Here are a few rules to follow in order to ease code reviews, and discussions before maintainers accept and merge your work.
+This guide covers how to set up the project, which checks your change must pass, and how to submit a pull request.
 
-As Symfony follows the next standards: [PSR-0](http://www.php-fig.org/psr/psr-0/), [PSR-1](http://www.php-fig.org/psr/psr-1/), [PSR-2](http://www.php-fig.org/psr/psr-2/), [PSR-4](http://www.php-fig.org/psr/psr-4/). You also MUST follow them.
+## Ways to contribute
 
-You MUST follow the [Symfony Coding Standards](http://symfony.com/doc/current/contributing/code/standards.html).
-If you don't know about any of them, you should really read the recommendations.  
-You can use a helpful tool [phpcs](https://github.com/PHPCSStandards/PHP_CodeSniffer) with a last version of [Symfony standards](https://github.com/escapestudios/Symfony2-coding-standard).
-Or you can use a [PHP-CS-Fixer](http://cs.sensiolabs.org/) tool to fix all coding style issues.
+- **Report a bug.** [Open an issue](https://github.com/fre5h/datetime-php/issues) with your PHP version, the library version, a minimal code sample and the expected versus actual result.
+- **Suggest a feature.** Open an issue first so we can agree on the API before you write code.
+- **Send a pull request.** Fixes, new helpers, tests and documentation improvements are all welcome.
 
-You MUST run the test suite.
+## Requirements
 
-You MUST write (or update) unit tests.
+- PHP 8.4 or newer
+- [Composer](https://getcomposer.org/) 2
 
-You SHOULD write documentation.
+You can also use the provided Docker setup instead of a local PHP installation (see below).
 
-Please, write [commit messages that make sense](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html),
-and [rebase your branch](http://git-scm.com/book/en/Git-Branching-Rebasing) before submitting your Pull Request.
+## Getting started
 
-One may ask you to [squash your commits](http://gitready.com/advanced/2009/02/10/squashing-commits-with-rebase.html) too.
-This is used to "clean" your Pull Request before merging it (we don't want commits such as `fix tests`, `fix 2`, `fix 3`, etc.).
+```bash
+git clone https://github.com/<your-username>/datetime-php.git
+cd datetime-php
+composer install
+```
 
-Thank you!
+### With Docker
+
+```bash
+docker compose up -d --build
+docker compose exec datetime_php composer install
+```
+
+Run any of the commands below inside the container with `docker compose exec datetime_php <command>`.
+
+## Quality checks
+
+The [CI workflow](workflows/ci.yaml) runs the following checks on every pull request. Run them locally before you push.
+
+| Check | Command |
+| --- | --- |
+| Validate `composer.json` | `composer validate --strict --no-check-lock` |
+| Coding standard ([PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer)) | `vendor/bin/phpcs --standard=phpcs.xml` |
+| Static analysis ([PHPStan](https://phpstan.org/), level 10) | `vendor/bin/phpstan analyse -c phpstan.neon` |
+| Tests ([PHPUnit](https://phpunit.de/)) | `vendor/bin/phpunit -c phpunit.xml.dist` |
+
+To fix most coding-style issues automatically, run `vendor/bin/phpcbf --standard=phpcs.xml`.
+
+## Coding guidelines
+
+- Follow [PSR-4](https://www.php-fig.org/psr/psr-4/) autoloading and the coding standard in `phpcs.xml`.
+- Use `declare(strict_types=1);`, native types and precise PHPDoc types where native types are not enough.
+- Keep the public API backward compatible. If a breaking change is unavoidable, explain it in the pull request.
+- Add or update unit tests for every change in behavior, and don't lower code coverage.
+- Update `README.md` when you add or change a public method.
+
+## Pull requests
+
+1. Create a branch from `main` with a descriptive name, such as `fix/timezone-offset` or `feat/add-week-helpers`.
+2. Keep each pull request focused on one change.
+3. Write clear commit messages. We prefer [Conventional Commits](https://www.conventionalcommits.org/), for example `feat: add DateTimeHelper::getCurrentWeek()`.
+4. Rebase on the latest `main` before you open the pull request, and make sure all CI checks pass.
+5. Describe what the change does and why, and link the related issue (for example, `Closes #42`).
+
+Maintainers may ask you to squash commits such as `fix tests` or `fix 2` before merging.
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the project's [MIT License](../LICENSE).
+
+Thank you! 💙💛
