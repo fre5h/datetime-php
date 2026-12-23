@@ -174,6 +174,4 @@ $dateImmutable1 = $dateTimeCloner::cloneIntoDateTimeImmutable($date1); // Return
 $date2 = $dateTimeCloner::cloneIntoDateTime($dateImmutable1); // Returns \DateTime object
 ```
 
-## Contributing 🤝
-
-See [CONTRIBUTING](https://github.com/fre5h/datetime-php/blob/master/.github/CONTRIBUTING.md) file.
+> 🧠 Fully written by humans
