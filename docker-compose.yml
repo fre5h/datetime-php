@@ -8,4 +8,4 @@ services:
       context: .
       dockerfile: ./Dockerfile
     volumes:
-      - .:/var/www/bundle
+      - .:/var/www/lib

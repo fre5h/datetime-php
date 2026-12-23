@@ -16,4 +16,4 @@ RUN pie install xdebug/xdebug:^3.6@alpha
 RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 RUN php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 RUN echo 'memory_limit = 512M' >> /usr/local/etc/php/php.ini
-WORKDIR /var/www/bundle
+WORKDIR /var/www/lib
