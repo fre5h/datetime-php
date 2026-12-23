@@ -9,7 +9,7 @@ PHP library that provides additional functions for processing dates & times. ğŸ
 [![Latest Stable Version](https://img.shields.io/packagist/v/fresh/datetime.svg?style=flat-square)](https://packagist.org/packages/fresh/datetime)
 [![Total Downloads](https://img.shields.io/packagist/dt/fresh/datetime.svg?style=flat-square)](https://packagist.org/packages/fresh/datetime)
 
-## Requirements
+## Requirements ğŸ§
 
 * PHP 8.5
 
