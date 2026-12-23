@@ -1,6 +1,6 @@
 preset: recommended
 
-version: 8.4
+version: 8.5
 
 enabled:
   - combine_consecutive_unsets
